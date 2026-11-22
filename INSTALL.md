@@ -235,6 +235,35 @@ Kontrolle, dass HA auf 8123 lauscht (nicht auf 80 — siehe `docs/troubleshootin
 [P] qm guest exec 201 -- /bin/sh -c 'ha core info | grep -E "^(port|version)"'
 ```
 
+## 8b. `[P]` SorterOS (LEGO-Sorter V2) als VM 202
+
+Der Sorter besteht aus Hardware (Orange Pi, Picos, Kameras) **und** einer Web-App. In der VM
+läuft nur die Web-App — ohne Maschinenanbindung, aber mit vollständiger UI.
+
+```bash
+[W] cd tofu && tofu apply          # legt VM 202 an (2C / 2 GB / 24 GB, 192.168.181.102)
+
+[D] ssh debian@192.168.181.102
+    sudo apt-get update && sudo apt-get install -y git curl
+    sudo git clone --depth 1 https://github.com/basicallysource/sorter-v2 /opt/sorter-v2
+    sudo chown -R debian:debian /opt/sorter-v2
+    cd /opt/sorter-v2/software
+    cp .env.example .env && cp machine.example.toml machine.toml
+    sed -i 's|^export SORTING_PROFILE_PATH=.*|export SORTING_PROFILE_PATH="/opt/sorter-v2/software/sorter/backend/sorting_profile.json"|' .env
+    bash install.sh --as-service     # apt, uv (Python 3.13), Node 20, pnpm, UI-Build, systemd
+```
+
+`install.sh` baut die SvelteKit-UI und startet `sorter-backend-dev.service`, die UI und API
+auf **Port 80** ausliefert. Ohne Kameras/Picos meldet das Backend nur Warnungen
+(`can't open camera by index`) — der Dienst bleibt aktiv.
+
+Routing: `sorter` läuft **nicht** in Docker, deshalb steht der Router im File-Provider
+(`stacks/edge/dynamic/external.yml`, Service `http://192.168.181.102:80`) mit `authentik@file`
+davor. Die Domain steht dort fest — der File-Provider kennt keine Variablen aus der `.env`.
+
+Die echte Maschine (Pico-Firmware flashen, Kameras zuordnen) braucht später die Hardware am
+Host: USB-Passthrough in die VM oder Betrieb auf dem Orange Pi selbst.
+
 ## 9. Ergebnis
 
 | Prüfung | Soll |
