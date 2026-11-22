@@ -34,7 +34,7 @@ CTX.verify_mode = ssl.CERT_NONE
 def parse_apps():
     default = (f"whoami:whoami.{DOMAIN},komodo:komodo.{DOMAIN},"
                f"home:home.{DOMAIN},notes:notes.{DOMAIN},fitness:fitness.{DOMAIN},"
-               f"slicer:slicer.{DOMAIN}")
+               f"slicer:slicer.{DOMAIN},sorter:sorter.{DOMAIN}")
     raw = os.environ.get("APPS", default)
     apps = []
     for item in raw.split(","):
@@ -62,7 +62,7 @@ def parse_app_groups():
     """
     default = ("komodo:homelab-admins,home:homelab-users,"
                "whoami:homelab-users,notes:homelab-users,fitness:homelab-users,"
-               "slicer:homelab-users")
+               "slicer:homelab-users,sorter:homelab-users")
     raw = os.environ.get("APP_GROUPS", default)
     out = {}
     for item in raw.split(","):

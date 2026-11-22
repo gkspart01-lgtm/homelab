@@ -1,0 +1,33 @@
+# Router/Service fuer Dienste ausserhalb des Docker-Netzes (VM mit eigener IP).
+# Der File-Provider kennt keine Variablen aus der .env, deshalb steht die Domain hier
+# fest — bei einem Domainwechsel muss diese Datei mit angepasst werden.
+http:
+  routers:
+    sorter:
+      rule: "Host(`sorter.hl.mehrwert.icu`)"
+      entryPoints: ["websecure"]
+      tls: {}
+      middlewares: ["authentik@file", "security-headers@file"]
+      service: sorter
+    sorter-plain:
+      rule: "Host(`sorter.hl.mehrwert.icu`)"
+      entryPoints: ["webplain"]
+      middlewares: ["tunnel-headers@file", "authentik@file"]
+      service: sorter
+    sorter-outpost:
+      rule: "Host(`sorter.hl.mehrwert.icu`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      entryPoints: ["websecure"]
+      priority: 100
+      tls: {}
+      service: "authentik@file"
+    sorter-plain-outpost:
+      rule: "Host(`sorter.hl.mehrwert.icu`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      entryPoints: ["webplain"]
+      priority: 100
+      service: "authentik@file"
+
+  services:
+    sorter:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.181.102:80"

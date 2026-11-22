@@ -21,6 +21,7 @@ Internet ─► VPS (Traefik, Let's Encrypt) ─► rathole ─► docker01: Tra
 | SilverBullet (Notizen) | https://notes.hl.mehrwert.icu/ | SSO · `homelab-users` |
 | SparkyFitness | https://fitness.hl.mehrwert.icu/ | SSO · `homelab-users` |
 | PancakeSlicer | https://slicer.hl.mehrwert.icu/ | SSO · `homelab-users` |
+| SorterOS (LEGO-Sorter) | https://sorter.hl.mehrwert.icu/ | SSO · `homelab-users` |
 | whoami (Testdienst) | https://whoami.hl.mehrwert.icu/ | SSO |
 | Home Assistant | http://192.168.178.74:8123 | nur LAN, eigenes Login |
 
@@ -31,6 +32,7 @@ Internet ─► VPS (Traefik, Let's Encrypt) ─► rathole ─► docker01: Tra
 | 9000 | `debian13-cloud-template` | VM-Template | 2C / 2 GB / 10 GB | – |
 | 200 | `docker01` | VM (Clone) | 4C / 6 GB / 64 GB | 192.168.181.100/21 |
 | 201 | `haos` | VM (Image-Import) | 2C / 2 GB / 32 GB | DHCP 192.168.178.74 |
+| 202 | `sorter` | VM (Clone) | 2C / 2,5 GB / 24 GB | 192.168.181.102/21 |
 | 220 | `probe` | LXC | 1C / 512 MB / 4 GB | 192.168.181.101/21 |
 
 ## Repo
