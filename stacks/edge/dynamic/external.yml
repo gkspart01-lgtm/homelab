@@ -31,3 +31,27 @@ http:
       loadBalancer:
         servers:
           - url: "http://192.168.181.102:80"
+    forum:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.181.100:8089"
+
+    # Discourse: eigenes Login + OIDC-Plugin, daher KEIN authentik@file davor
+    forum:
+      rule: "Host(`forum.hl.mehrwert.icu`)"
+      entryPoints: ["websecure"]
+      tls: {}
+      middlewares: ["security-headers@file"]
+      service: forum
+    forum-plain:
+      rule: "Host(`forum.hl.mehrwert.icu`)"
+      entryPoints: ["webplain"]
+      middlewares: ["tunnel-headers@file"]
+      service: forum
+
+    forum-outpost:
+      rule: "Host(`forum.hl.mehrwert.icu`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      entryPoints: ["websecure"]
+      priority: 100
+      tls: {}
+      service: "authentik@file"

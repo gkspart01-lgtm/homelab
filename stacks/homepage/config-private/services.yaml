@@ -16,6 +16,10 @@
         href: https://whoami.hl.mehrwert.icu
         description: Header-Testdienst hinter Forward-Auth
         icon: traefik.png
+    - Forum (Discourse):
+        href: https://forum.hl.mehrwert.icu
+        description: Discourse-Forum, Login per SSO (OIDC)
+        icon: discourse.png
     - SorterOS (LEGO-Sorter):
         href: https://sorter.hl.mehrwert.icu
         description: Sorter V2 Web-UI (VM 202), hinter SSO

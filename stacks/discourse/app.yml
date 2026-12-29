@@ -1,0 +1,53 @@
+## Discourse (Standalone-Container) auf docker01
+## Domain: forum.hl.mehrwert.icu — davor kein authentik-Forward-Auth,
+## SSO laeuft ueber das OIDC-Plugin (discourse-openid-connect) gegen authentik.
+## Neu bauen:  ./launcher rebuild app
+templates:
+  - "templates/postgres.template.yml"
+  - "templates/redis.template.yml"
+  - "templates/web.template.yml"
+  - "templates/web.ratelimited.template.yml"
+
+## Nur lokal gebunden: Traefik (Docker) leitet forum.<domain> hierher um.
+expose:
+  - "127.0.0.1:8089:80"
+
+params:
+  db_default_text_search_config: "pg_catalog.english"
+  # 6 GB Docker-Host, davon ~2 GB fuer Discourse + PG + Redis
+  db_shared_buffers: "256MB"
+  # version: stable
+
+env:
+  LC_ALL: en_US.UTF-8
+  LANG: en_US.UTF-8
+  LANGUAGE: en_US.UTF-8
+  DISCOURSE_DEFAULT_LOCALE: de
+
+  DISCOURSE_HOSTNAME: "forum.hl.mehrwert.icu"
+  DISCOURSE_DEVELOPER_EMAILS: "admin@hl.mehrwert.icu"
+
+  ## SMTP: Platzhalter, bis Brevo eingerichtet ist (siehe docs/troubleshooting.md)
+  DISCOURSE_SMTP_ADDRESS: "smtp-relay.brevo.com"
+  DISCOURSE_SMTP_PORT: 587
+  DISCOURSE_SMTP_USER_NAME: "CHANGE_ME@brevo"
+  DISCOURSE_SMTP_PASSWORD: "CHANGE_ME"
+  DISCOURSE_NOTIFICATION_EMAIL: "noreply@hl.mehrwert.icu"
+
+  ## Kein Let's Encrypt hier: TLS macht der VPS vor dem Tunnel
+  DISCOURSE_SKIP_EMAIL_VERIFICATION: "true"
+
+volumes:
+  - volume:
+      host: "/opt/discourse/shared/standalone"
+      guest: "/shared"
+
+hooks:
+  after_code:
+    - exec:
+        cd: $home/plugins
+        cmd:
+          - sudo -E -u discourse git clone --depth 1 https://github.com/discourse/discourse-openid-connect.git
+
+run:
+  - exec: echo "Discourse container started"
