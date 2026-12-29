@@ -50,3 +50,18 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<name>.hl.mehrwert.icu/   # 302
   `komodo_komodo_mongo_data`, `edge_traefik_acme`).
 
 Fallstricke: `docs/troubleshooting.md`. Entscheidungen: `docs/decisions.md`.
+
+## Discourse (`forum.hl.mehrwert.icu`) — kein Compose-Stack
+
+Discourse laeuft im **offiziellen Standalone-Container** (`discourse_docker`-Launcher) auf
+`docker01`, nicht als Komodo-Stack. Config: `/opt/discourse/containers/app.yml`,
+Daten: `/opt/discourse/shared/standalone`. Gebunden an `127.0.0.1:8089`; Traefik routet
+`forum.hl.mehrwert.icu` dorthin (Eintrag in `dynamic/external.yml`), **ohne** Forward-Auth.
+
+- Login: E-Mail/Passwort (Admin `falko` / `admin@hl.mehrwert.icu`) **und** OIDC ueber
+  authentik (App `forum-sso`, Redirect `https://forum.hl.mehrwert.icu/auth/oidc/callback`).
+- Plugins: `discourse-openid-connect`, `discourse-discord-bot` (Spiegelung Discord ↔ Forum).
+- SMTP ist noch ein Platzhalter (Brevo) — Einladungen/Passwort-Reset gehen erst nach Eintrag
+  der Zugangsdaten in `app.yml` (`./launcher rebuild app`).
+- Neubau: `cd /opt/discourse && ./launcher rebuild app`.
+- Backup: `./launcher enter app` -> `rake enqueue_backup` oder `pg_dump` + `/shared`.

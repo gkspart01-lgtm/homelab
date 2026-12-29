@@ -22,6 +22,7 @@ Internet ─► VPS (Traefik, Let's Encrypt) ─► rathole ─► docker01: Tra
 | SparkyFitness | https://fitness.hl.mehrwert.icu/ | SSO · `homelab-users` |
 | PancakeSlicer | https://slicer.hl.mehrwert.icu/ | SSO · `homelab-users` |
 | SorterOS (LEGO-Sorter) | https://sorter.hl.mehrwert.icu/ | SSO · `homelab-users` |
+| Forum (Discourse) | https://forum.hl.mehrwert.icu/ | eigenes Login + OIDC (authentik) |
 | whoami (Testdienst) | https://whoami.hl.mehrwert.icu/ | SSO |
 | Home Assistant | http://192.168.178.74:8123 | nur LAN, eigenes Login |
 
