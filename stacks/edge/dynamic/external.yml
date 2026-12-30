@@ -3,6 +3,7 @@
 # fest — bei einem Domainwechsel muss diese Datei mit angepasst werden.
 http:
   routers:
+    # --- SorterOS (VM 202), haengt hinter authentik-Forward-Auth ---
     sorter:
       rule: "Host(`sorter.hl.mehrwert.icu`)"
       entryPoints: ["websecure"]
@@ -26,17 +27,7 @@ http:
       priority: 100
       service: "authentik@file"
 
-  services:
-    sorter:
-      loadBalancer:
-        servers:
-          - url: "http://192.168.181.102:80"
-    forum:
-      loadBalancer:
-        servers:
-          - url: "http://192.168.181.100:8089"
-
-    # Discourse: eigenes Login + OIDC-Plugin, daher KEIN authentik@file davor
+    # --- Discourse (Forum): eigenes Login + OIDC-Plugin, daher KEIN Forward-Auth ---
     forum:
       rule: "Host(`forum.hl.mehrwert.icu`)"
       entryPoints: ["websecure"]
@@ -49,9 +40,12 @@ http:
       middlewares: ["tunnel-headers@file"]
       service: forum
 
-    forum-outpost:
-      rule: "Host(`forum.hl.mehrwert.icu`) && PathPrefix(`/outpost.goauthentik.io/`)"
-      entryPoints: ["websecure"]
-      priority: 100
-      tls: {}
-      service: "authentik@file"
+  services:
+    sorter:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.181.102:80"
+    forum:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.181.100:8089"

@@ -10,7 +10,7 @@ templates:
 
 ## Nur lokal gebunden: Traefik (Docker) leitet forum.<domain> hierher um.
 expose:
-  - "127.0.0.1:8089:80"
+  - "8089:80"
 
 params:
   db_default_text_search_config: "pg_catalog.english"
